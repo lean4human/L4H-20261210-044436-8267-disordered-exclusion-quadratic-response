@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-044436-8267-disordered-exclusion-quadratic-response",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider an exclusion process with $N$ particles on a ring of $L$ sites, where $2\\le N\\le L-2$ and site indices are taken modulo $L$. Each site holds at most one particle. At bias $\\varepsilon$, a particle at $i$ jumps to $i+1$ at rate $p_i(\\varepsilon)=(1+\\varepsilon)w_{i,i+1}/2$ or to $i-1$ at rate $q_i(\\varepsilon)=(1-\\varepsilon)w_{i,i-1}/2$, provided the destination is vacant. Assume the positive base rates satisfy the equilibrium product condition and that both rate conditions (i) and (ii) below fail.\n\nWrite $W_\\varepsilon(S,T)$ for the total rate of allowed jumps taking occupied set $S$ to occupied set $T$. A stationary law $\\pi_\\varepsilon$ is a probability law supported on the $N$-particle configurations and satisfying\n$$\n\\sum_S \\pi_\\varepsilon(S)W_\\varepsilon(S,T)\n= \\pi_\\varepsilon(T)\\sum_S W_\\varepsilon(T,S)\n$$\nfor each $T$. For any $\\delta>0$ and any family $\\pi_\\varepsilon$ giving the unique stationary law for every $|\\varepsilon|<\\delta$, define the net stationary current across the bond from $0$ to $1$ by\n$$\nJ(\\varepsilon)=p_0(\\varepsilon)\\Pr_{\\pi_\\varepsilon}(0\\in S,\\ 1\\notin S)\n-q_1(\\varepsilon)\\Pr_{\\pi_\\varepsilon}(1\\in S,\\ 0\\notin S).\n$$\nThe conjecture asserts that for every $c_1,c_2\\in\\mathbb R$ with\n$$\nJ(\\varepsilon)=c_1\\varepsilon+c_2\\varepsilon^2+o(\\varepsilon^2)\n\\qquad(\\varepsilon\\to 0),\n$$\none has $c_2\\ne 0$.",
+          "title": "Sakai–Akimoto quadratic-response conjecture for interacting exclusion rings",
+          "value": "The conjecture asks whether the absence of two rate symmetries forces a quadratic term in the stationary current of a fixed disordered ring. A nonzero $c_2$ gives a leading departure from an odd response under reversal of a small bias."
+        },
+        "zh": {
+          "statement": "考虑一个由 $L$ 个格点组成的环，其上有 $N$ 个粒子，其中 $2\\le N\\le L-2$，格点下标按模 $L$ 计算。每个格点最多容纳一个粒子。在偏置 $\\varepsilon$ 下，若目标格点为空，位于 $i$ 的粒子以速率 $p_i(\\varepsilon)=(1+\\varepsilon)w_{i,i+1}/2$ 跳向 $i+1$，或以速率 $q_i(\\varepsilon)=(1-\\varepsilon)w_{i,i-1}/2$ 跳向 $i-1$。假设基准速率为正且满足平衡乘积条件，并且下列速率条件 (i) 和 (ii) 均不成立。\n\n记 $W_\\varepsilon(S,T)$ 为使占据格点集合从 $S$ 变为 $T$ 的允许跳跃的总速率。平稳分布 $\\pi_\\varepsilon$ 是支撑在恰有 $N$ 个粒子的构型上的概率分布，并对每个 $T$ 满足\n$$\n\\sum_S \\pi_\\varepsilon(S)W_\\varepsilon(S,T)\n= \\pi_\\varepsilon(T)\\sum_S W_\\varepsilon(T,S).\n$$\n任取 $\\delta>0$，以及对每个 $|\\varepsilon|<\\delta$ 都给出唯一平稳分布的分布族 $\\pi_\\varepsilon$。沿从 $0$ 到 $1$ 的键定义稳态净粒子流\n$$\nJ(\\varepsilon)=p_0(\\varepsilon)\\Pr_{\\pi_\\varepsilon}(0\\in S,\\ 1\\notin S)\n-q_1(\\varepsilon)\\Pr_{\\pi_\\varepsilon}(1\\in S,\\ 0\\notin S).\n$$\n猜想断言，若 $c_1,c_2\\in\\mathbb R$ 满足\n$$\nJ(\\varepsilon)=c_1\\varepsilon+c_2\\varepsilon^2+o(\\varepsilon^2)\n\\qquad(\\varepsilon\\to 0)\n$$\n则 $c_2\\ne 0$。",
+          "title": "Sakai–Akimoto 关于相互作用排斥环粒子流二次响应的猜想",
+          "value": "这一猜想考察固定无序环中的两种速率对称条件均失效时，稳态粒子流是否必有二次项。若 $c_2$ 非零，反转小偏置时，响应偏离奇对称性的首项便是二次项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Issei Sakai",
+          "Takuma Akimoto"
+        ],
+        "locator": "arXiv:2512.03316v2, §III.D, p. 3, final paragraph, the conjecture following conditions (i) and (ii).",
+        "path": "README.md",
+        "prior_credit": "Issei Sakai and Takuma Akimoto posed the conjecture in §III.D and reported numerical evidence. TrureTuring refuted the conjecture with at least two particles and two holes using a four-site, two-particle quenched-trap example with rates (2, 4, 3, 41) in both directions. The fixed Lean theorem verifies failure of both rate conditions and a locally unique stationary law whose quadratic current coefficient is zero.",
+        "revision": "395b9bf9d1525c17da276f8720f34f045bc81fec",
+        "sha256": "9404f801d737bb20a256b63f8fb1826d1be05017496200a3e447f1ac3000346b"
+      },
+      "state": "preparing",
+      "target_digest": "0b61e1770bd3296969a4e218c73e1b231e320236d6bc4fbc874ca25061db1254"
+    }
+  }
 }
