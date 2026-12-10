@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest eligible ring has four sites. The neighbors i + 1 and i − 1 are distinct and wrap around. For physical jump rates the source uses bias in [−1, 1].",
+      "clause": "ring-and-hops",
+      "conclusion": "The allowed right and left transitions get their respective rates with bias factors (1 + ε)/2 and (1 − ε)/2. The sum accounts for every move from the source set to the target set.",
+      "definitions": "A configuration is a finite set of occupied sites. Each summand moves an occupied site to its vacant cyclic neighbor by erasing the departure and inserting the destination.",
+      "dependencies": "Paper §II, p. 1, Eq. (1), fixes the cycle and rate convention. The jump sum uses these rates and the Lean finite-set operations.",
+      "hypotheses": "The model is an exclusion ring. The frozen reading keeps at least two particles and two holes and uses positive directional base rates.",
+      "nonvacuity": "The slice L = 4 and N = 2 has six different configurations. The registered witness has positive directional rates and actual moves across the bond.",
+      "quantifiers": "The source uses L sites and N particles with periodic indexing. Lean quantifies over natural L and N and uses Fin L for the sites.",
+      "scope_and_credit": "Sakai and Akimoto give the model. The interacting range is the archive reading in issue #17823 and the frozen title states its scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints N = 2 and N = L − 2 are included, and they coincide when L = 4. The single-particle and single-hole cases lie outside the registered range.",
+      "clause": "interacting-domain-and-equilibrium",
+      "conclusion": "The equality of directional products expresses the zero-bias equilibrium condition in Eq. (1) and Appendix A, Eq. (A4). It is a hypothesis of the implication.",
+      "definitions": "The symbols wp and wm stand for the clockwise and counterclockwise base rates. Each product in the frozen Lean target ranges over all sites once.",
+      "dependencies": "The paper uses detailed balance at zero bias. Under positive base rates its product of ratios equals one exactly when the two products agree.",
+      "hypotheses": "The inequalities 2 ≤ N and N + 2 ≤ L encode two particles and two holes. Positivity permits clearing the denominators of the source product condition.",
+      "nonvacuity": "With L = 4, N = 2 and rates (2, 4, 3, 41) in both directions, all inequalities and the product identity hold.",
+      "quantifiers": "Every eligible L and N and all pairs of real base-rate functions on Fin L are considered. Positivity is required at each site in both directions.",
+      "scope_and_credit": "The product condition is due to the source paper. Issue #17823 fixes the interacting restriction, and §III.F, p. 4 gives the separate single-particle trap formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The open physical range excludes ε = 1, where q vanishes, and ε = −1, where the numerators vanish. The definition includes ε = 0.",
+      "clause": "bond-ratio",
+      "conclusion": "Condition (i) asserts site independence of the ratio. The frozen target uses its failure through a separate hypothesis in the final implication.",
+      "definitions": "The ratio is p_i(ε) divided by q at i + 1 with the same ε. The reverse hop departs from the next site on the same bond.",
+      "dependencies": "Paper §III.A, p. 2, Eq. (5), and §III.D, p. 3, define the ratio and condition. The Lean comparison uses the frozen left and right rates.",
+      "hypotheses": "Each denominator is positive for −1 < ε < 1 by positivity of the left base rate. The ε-dependent factor is common to all ratios and is positive there.",
+      "nonvacuity": "At ε = 0 the first two ratios of the registered witness are 2/4 and 4/3, so the required spatial equality fails.",
+      "quantifiers": "For every real ε with −1 < ε < 1 and every pair of sites i and j, the Lean definition asks for equality of their two forward-to-backward ratios.",
+      "scope_and_credit": "The bond-independent ratio is condition (i) in Sakai and Akimoto. The interior-bias quantifier uses the common rate factor to express spatial uniformity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All indices use circular arithmetic. At ε = −1 both sides vanish, and the all-bias alternatives still impose the base-rate condition through the value at zero.",
+      "clause": "inversion-correspondence",
+      "conclusion": "At ε = 0 each equality compares two base rates. Equality of those base rates gives the corresponding equality for all real ε, including physical biases.",
+      "definitions": "The left side uses the right rate at k + i. Both alternatives use the left rate at reversed bias −ε and at k − i or k − i + 1, respectively.",
+      "dependencies": "Appendix C, p. 7, states the sitewise alternatives. Its p. 8 derivation displays two cases by reflection formula. The frozen definition follows the opening wording.",
+      "hypotheses": "The hypothesis of the target is failure of this entire existence statement. The comparison uses the common algebraic factor (1 + ε)/2 on the two sides.",
+      "nonvacuity": "The four-site rates in upstream result satisfy the failure of the per-site correspondence, as recorded by the argument no_inversion passed to the same claim.",
+      "quantifiers": "The same site k serves every site i. For each i one of two equalities must hold for every real ε, and the choice may depend on i.",
+      "scope_and_credit": "Condition (ii) comes from Sakai and Akimoto. Issue #17823 records the sitewise interpretation used by the fixed TrureTuring result and this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Uniform rates satisfy the first condition and lie outside this implication. At L = 4, N = 2 the two failures can both hold.",
+      "clause": "failure-of-both-conditions",
+      "conclusion": "After both failures and the stationary-family and expansion premises, the source direction requires a nonzero quadratic coefficient.",
+      "definitions": "The two named predicates are interior-bias bond-ratio uniformity and the single-center, per-site inversion correspondence.",
+      "dependencies": "The final paragraph of §III.D, p. 3, states the conjunction of failures. The definitions in the preceding Lean lines specify both negated properties.",
+      "hypotheses": "The two negations are separate premises of the implication. The source phrase neither condition requires both premises for the same model.",
+      "nonvacuity": "The same rate functions from the registered four-site example discharge no_uniform and no_inversion in upstream result.",
+      "quantifiers": "For every eligible ring and pair of base-rate functions the conclusion is conditioned on failure of both complete rate predicates.",
+      "scope_and_credit": "Sakai and Akimoto posed the implication. The registered TrureTuring refutation applies to this conjunction under the interacting-ring interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For target sets with the wrong cardinality both sides vanish by the support restriction and particle conservation. The equation also covers configurations with zero mass.",
+      "clause": "stationary-law",
+      "conclusion": "The stationarity equation identifies incoming mass flow into T with the mass at T times the total outgoing rate from T.",
+      "definitions": "Probability means nonnegative masses with total mass one. The support clause forces zero mass on every occupied set whose cardinality differs from N.",
+      "dependencies": "Appendix A, Eqs. (A1)–(A2), gives the master equation and equilibrium specialization. Appendix B, Eq. (B8), gives its biased form used here.",
+      "hypotheses": "The jump rate W is the total of allowed one-particle moves with the specified bias. A transition preserves the cardinality of the occupied set.",
+      "nonvacuity": "The fixed result provides a probability law on the six configurations of the four-site, two-particle ring throughout its bias neighborhood.",
+      "quantifiers": "The law assigns a real mass to each configuration. Its stationarity equation holds for every target configuration T with sums over all source configurations S.",
+      "scope_and_credit": "Sakai and Akimoto provide the dynamics. The frozen Lean statement spells out support, total mass, nonnegativity and stationarity for this finite model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The open interval includes ε = 0 and excludes the radius endpoints. Shrinking it around zero leaves the little-o condition at zero intact.",
+      "clause": "local-uniqueness",
+      "conclusion": "The stationarity and equality conditions identify the family whose current enters the expansion. They impose no condition on its values away from the chosen neighborhood.",
+      "definitions": "The family has a law on finite occupied sets at every real bias. The pointwise hypothesis states that the unique stationary law there is π ε.",
+      "dependencies": "The probability law corresponds to the steady state used in Eq. (2) and Appendix B, Eqs. (B8)–(B9). The Lean predicate gives an explicit local uniqueness premise.",
+      "hypotheses": "The radius is positive and the physical local model can be checked on a smaller neighborhood contained in (−1, 1). The uniqueness assertion uses the same rates and N throughout.",
+      "nonvacuity": "The fixed result uses δ = 1/100 and couples stationary_law with unique_law for each ε in that interval.",
+      "quantifiers": "For every positive real δ and every candidate family π, stationarity and uniqueness must hold at each bias with |ε| < δ. Each alternative μ is compared at that same bias.",
+      "scope_and_credit": "The paper studies the stationary current. The local stationary-family formulation is the reading registered for the interacting case in issue #17823.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Configurations with both bond sites empty or both occupied contribute zero in both directions. The eligible ring has distinct sites 0 and 1.",
+      "clause": "stationary-current",
+      "conclusion": "The definition subtracts the reverse flow from the forward flow. With stationarity the current is bond-independent by conservation, so the specified bond represents the paper current.",
+      "definitions": "The rightward contribution uses p_0 and the event 0 occupied and 1 vacant. The reverse contribution uses q_1 and the event 1 occupied and 0 vacant.",
+      "dependencies": "Paper Eq. (2), p. 2, identifies the stationary current and its bond independence. Appendix C, Eq. (C1), gives the signed expectation used by Lean.",
+      "hypotheses": "The two event probabilities are taken under the same stationary law at ε. Single occupancy and the destination-vacancy rule determine the indicators.",
+      "nonvacuity": "Both directions are genuine moves at an interior bias in the registered four-site example. Upstream current_closed uses the same signed current.",
+      "quantifiers": "For a given bias and candidate stationary law, Lean sums over all occupied sets. The chosen bond is oriented from site 0 to site 1.",
+      "scope_and_credit": "The stationary current is from the source paper. The frozen target relabels sites from zero and chooses one bond under the paper’s conservation property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The limit is local at ε = 0. The target checks the quadratic coefficient and leaves the size and parity of higher-order terms open.",
+      "clause": "quadratic-conclusion",
+      "conclusion": "The positive proposition concludes c₂ ≠ 0. The cited result negates that same proposition using c₂ = 0 and an expansion satisfying its premise.",
+      "definitions": "The Lean remainder is J(ε) minus c₁ε and c₂ε². Its little-o comparison to ε² is at the ordinary two-sided neighborhood of zero.",
+      "dependencies": "The conjecture in §III.D, p. 3, speaks of an ε² contribution. The archive and Lean express that wording through a real little-o expansion.",
+      "hypotheses": "The frozen expansion uses the selected stationary family and has zero constant term, consistent with the zero-bias equilibrium premise.",
+      "nonvacuity": "The fixed theorem instantiates c₁ = 7872/8927 and c₂ = 0 and supplies quadratic_expansion in the same sense as the target.",
+      "quantifiers": "Every pair of real coefficients c₁ and c₂ is tested. For each pair the asymptotic expansion is the final premise of the positive target.",
+      "scope_and_credit": "Sakai and Akimoto posed the conjecture and report numerical evidence. The later fixed TrureTuring theorem supplies the negation of this interacting target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "338cbb8ac6f969ebb2c5e03e7c6d6090a9adc99146f1bc8cd629479c586aa5c7",
+  "repository": "lean4human/L4H-20261210-044436-8267-disordered-exclusion-quadratic-response",
+  "reviewer_operation": "site-review-P6oRzGmor49MhZMJBTgsfHsdTfAAQSyX-hlMyNBC49k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen mathematical text and the fixed source identify the periodic ring, the two directional jump rates, the interacting range, positivity and equilibrium, both failed conditions, the normalized stationary law and its local pointwise uniqueness, the signed bond current and the quadratic implication. Every one of these obligations is linked to exact frozen README and Lean substrings. The restricted scope in issue #17823, the source conjecture, and the later formal negation are credited at their respective locations.",
+  "source_digest": "9404f801d737bb20a256b63f8fb1826d1be05017496200a3e447f1ac3000346b",
+  "target_id": "proposition"
+}

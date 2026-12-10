@@ -24,6 +24,30 @@
           "value": "这一猜想考察固定无序环中的两种速率对称条件均失效时，稳态粒子流是否必有二次项。若 $c_2$ 非零，反转小偏置时，响应偏离奇对称性的首项便是二次项。"
         }
       },
+      "review": {
+        "boundary_cases": "The four-site, two-particle ring is included. The ratio is tested in the open physical interval with positive denominators. A smaller physical neighborhood suffices for the local assertion at zero.",
+        "correspondence": {
+          "conclusion": "Every real quadratic expansion of the specified stationary current with remainder little-o of ε² at zero has c₂ nonzero.",
+          "correspondence": "The README and the Lean target share the same configuration transitions, mass balance, signed bond current and universally quantified expansion. The frozen definitions and upstream claim agree up to names and whitespace.",
+          "definitions": "The periodic exclusion dynamics follow Eq. (1) and the biased master equation (B8). The bond ratio is Eq. (5), the inversion formula is the opening of Appendix C, and the signed stationary current is Eq. (C1).",
+          "hypotheses": "The frozen target takes positive base rates satisfying Eq. (A4), at least two particles and two holes, failure of both rate conditions, and a pointwise unique stationary law on a neighborhood of zero bias.",
+          "reviewer": "site-review-P6oRzGmor49MhZMJBTgsfHsdTfAAQSyX-hlMyNBC49k",
+          "scope": "The source sentence has no explicit interacting-range bound. The frozen statement adopts the issue #17823 range and the sitewise Appendix C wording. The physical bias interval suffices near zero, and the all-real inversion equalities are identities of the common affine bias factor.",
+          "source_statement": "Sakai and Akimoto, arXiv:2512.03316v2, §III.D, p. 3, final paragraph, conjecture that an ε² contribution appears whenever neither rate condition holds."
+        },
+        "dependencies": "The paper supplies the definitions and the conjectural implication. The frozen Lean target imports Mathlib for finite sums, cyclic indices and asymptotics. The pinned TrureTuring refutation is cited separately by the solution.",
+        "domains": "Natural site and particle counts with 2 ≤ N ≤ L − 2, cyclic sites Fin L, finite occupied sets, positive real base rates, real biases and real expansion coefficients.",
+        "evidence": {
+          "audit_sha256": "38a813895884bf980aacb42df32d5260cf13b0de5ff8489d0d58b4c78711af6c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "338cbb8ac6f969ebb2c5e03e7c6d6090a9adc99146f1bc8cd629479c586aa5c7"
+        },
+        "nonvacuity": "The same fixed upstream claim has a registered four-site example with two particles, rates (2, 4, 3, 41) in both directions, both symmetries failing, locally unique stationarity on |ε| < 1/100 and an expansion with zero quadratic coefficient.",
+        "preparer": "site-publication-395b9bf9d1525c17da276f8720f34f045bc81fec",
+        "reviewer": "site-review-P6oRzGmor49MhZMJBTgsfHsdTfAAQSyX-hlMyNBC49k",
+        "source_sha256": "9404f801d737bb20a256b63f8fb1826d1be05017496200a3e447f1ac3000346b",
+        "target_digest": "0b61e1770bd3296969a4e218c73e1b231e320236d6bc4fbc874ca25061db1254"
+      },
       "source": {
         "authors": [
           "Issei Sakai",
@@ -35,7 +59,7 @@
         "revision": "395b9bf9d1525c17da276f8720f34f045bc81fec",
         "sha256": "9404f801d737bb20a256b63f8fb1826d1be05017496200a3e447f1ac3000346b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0b61e1770bd3296969a4e218c73e1b231e320236d6bc4fbc874ca25061db1254"
     }
   }

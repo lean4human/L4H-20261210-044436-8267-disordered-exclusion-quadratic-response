@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider an exclusion process with $N$ particles on a ring of $L$ sites, where $2\\le N\\le L-2$ and site indices are taken modulo $L$. Each site holds at most one particle. At bias $\\varepsilon$, a particle at $i$ jumps to $i+1$ at rate $p_i(\\varepsilon)=(1+\\varepsilon)w_{i,i+1}/2$ or to $i-1$ at rate $q_i(\\varepsilon)=(1-\\varepsilon)w_{i,i-1}/2$, provided the destination is vacant. Assume the positive base rates satisfy the equilibrium product condition and that both rate conditions (i) and (ii) below fail.",
+      "id": "ring-and-hops",
+      "lean_fragment": "noncomputable def disorderedExclusionRightRate {L : ℕ} (wp : Fin L → ℝ) (ε : ℝ) (i : Fin L) : ℝ :=\n  (1 + ε) / 2 * wp i\n\nnoncomputable def disorderedExclusionLeftRate {L : ℕ} (wm : Fin L → ℝ) (ε : ℝ) (i : Fin L) : ℝ :=\n  (1 - ε) / 2 * wm i\n\nnoncomputable def disorderedExclusionTransitionRate {L : ℕ} [NeZero L] (wp wm : Fin L → ℝ) (ε : ℝ)\n    (s t : Finset (Fin L)) : ℝ :=\n  ∑ i ∈ s,\n    ((if i + 1 ∉ s ∧ t = insert (i + 1) (s.erase i) then\n        disorderedExclusionRightRate wp ε i else 0) +\n     (if i - 1 ∉ s ∧ t = insert (i - 1) (s.erase i) then\n        disorderedExclusionLeftRate wm ε i else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There are at least two particles and at least two holes. The base rates $w_{i,i+1},w_{i,i-1}$ are positive at every site and satisfy\n$$\n\\prod_i w_{i,i-1}=\\prod_i w_{i,i+1}.\n$$",
+      "id": "interacting-domain-and-equilibrium",
+      "lean_fragment": "  ∀ (L N : ℕ) [NeZero L], 2 ≤ N → N + 2 ≤ L →\n    ∀ wp wm : Fin L → ℝ, (∀ i, 0 < wp i ∧ 0 < wm i) →\n    (∏ i, wm i) = (∏ i, wp i) → ¬ disorderedExclusionBondRatioUniform wp wm →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- (i) Bond-independent ratio. For every $-1<\\varepsilon<1$, the ratio $p_i(\\varepsilon)/q_{i+1}(\\varepsilon)$ is independent of $i$.",
+      "id": "bond-ratio",
+      "lean_fragment": "def disorderedExclusionBondRatioUniform {L : ℕ} [NeZero L] (wp wm : Fin L → ℝ) : Prop :=\n  ∀ ε : ℝ, -1 < ε → ε < 1 → ∀ i j : Fin L,\n    disorderedExclusionRightRate wp ε i / disorderedExclusionLeftRate wm ε (i + 1) =\n      disorderedExclusionRightRate wp ε j / disorderedExclusionLeftRate wm ε (j + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- (ii) Inversion correspondence. There exists a site $k$ such that for every site $i$, either $p_{k+i}(\\varepsilon)=q_{k-i}(-\\varepsilon)$ for all real $\\varepsilon$, or $p_{k+i}(\\varepsilon)=q_{k-i+1}(-\\varepsilon)$ for all real $\\varepsilon$. The choice of equality may depend on $i$.",
+      "id": "inversion-correspondence",
+      "lean_fragment": "def disorderedExclusionInversionCorrespondence {L : ℕ} [NeZero L] (wp wm : Fin L → ℝ) : Prop :=\n  ∃ k : Fin L, ∀ i : Fin L,\n    (∀ ε : ℝ, disorderedExclusionRightRate wp ε (k + i) =\n      disorderedExclusionLeftRate wm (-ε) (k - i)) ∨\n    (∀ ε : ℝ, disorderedExclusionRightRate wp ε (k + i) =\n      disorderedExclusionLeftRate wm (-ε) (k - i + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both of the following conditions fail.\n\n- (i) Bond-independent ratio. For every $-1<\\varepsilon<1$, the ratio $p_i(\\varepsilon)/q_{i+1}(\\varepsilon)$ is independent of $i$.\n- (ii) Inversion correspondence. There exists a site $k$ such that for every site $i$, either $p_{k+i}(\\varepsilon)=q_{k-i}(-\\varepsilon)$ for all real $\\varepsilon$, or $p_{k+i}(\\varepsilon)=q_{k-i+1}(-\\varepsilon)$ for all real $\\varepsilon$. The choice of equality may depend on $i$.",
+      "id": "failure-of-both-conditions",
+      "lean_fragment": "    (∏ i, wm i) = (∏ i, wp i) → ¬ disorderedExclusionBondRatioUniform wp wm →\n    ¬ disorderedExclusionInversionCorrespondence wp wm → ∀ δ : ℝ, 0 < δ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $W_\\varepsilon(S,T)$ for the total rate of allowed jumps taking occupied set $S$ to occupied set $T$. A stationary law $\\pi_\\varepsilon$ is a probability law supported on the $N$-particle configurations and satisfying\n$$\n\\sum_S \\pi_\\varepsilon(S)W_\\varepsilon(S,T)\n= \\pi_\\varepsilon(T)\\sum_S W_\\varepsilon(T,S)\n$$\nfor each $T$. For any $\\delta>0$ and any family $\\pi_\\varepsilon$ giving the unique stationary law for every $|\\varepsilon|<\\delta$, define the net stationary current across the bond from $0$ to $1$ by",
+      "id": "stationary-law",
+      "lean_fragment": "def disorderedExclusionIsStationary {L : ℕ} [NeZero L] (N : ℕ) (wp wm : Fin L → ℝ) (ε : ℝ)\n    (μ : Finset (Fin L) → ℝ) : Prop :=\n  (∀ s, s.card ≠ N → μ s = 0) ∧ (∀ s, 0 ≤ μ s) ∧ (∑ s, μ s) = 1 ∧\n    ∀ t, (∑ s, μ s * disorderedExclusionTransitionRate wp wm ε s t) =\n      μ t * ∑ s, disorderedExclusionTransitionRate wp wm ε t s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each $T$. For any $\\delta>0$ and any family $\\pi_\\varepsilon$ giving the unique stationary law for every $|\\varepsilon|<\\delta$, define the net stationary current across the bond from $0$ to $1$ by",
+      "id": "local-uniqueness",
+      "lean_fragment": "    ¬ disorderedExclusionInversionCorrespondence wp wm → ∀ δ : ℝ, 0 < δ →\n    ∀ π : ℝ → Finset (Fin L) → ℝ,\n    (∀ ε, |ε| < δ → disorderedExclusionIsStationary N wp wm ε (π ε) ∧\n      ∀ μ, disorderedExclusionIsStationary N wp wm ε μ → μ = π ε) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each $T$. For any $\\delta>0$ and any family $\\pi_\\varepsilon$ giving the unique stationary law for every $|\\varepsilon|<\\delta$, define the net stationary current across the bond from $0$ to $1$ by\n$$\nJ(\\varepsilon)=p_0(\\varepsilon)\\Pr_{\\pi_\\varepsilon}(0\\in S,\\ 1\\notin S)\n-q_1(\\varepsilon)\\Pr_{\\pi_\\varepsilon}(1\\in S,\\ 0\\notin S).\n$$",
+      "id": "stationary-current",
+      "lean_fragment": "noncomputable def disorderedExclusionCurrent {L : ℕ} [NeZero L] (wp wm : Fin L → ℝ) (ε : ℝ)\n    (μ : Finset (Fin L) → ℝ) : ℝ :=\n  ∑ s, μ s * ((if 0 ∈ s ∧ 1 ∉ s then disorderedExclusionRightRate wp ε 0 else 0) -\n    (if 1 ∈ s ∧ 0 ∉ s then disorderedExclusionLeftRate wm ε 1 else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every $c_1,c_2\\in\\mathbb R$ with\n$$\nJ(\\varepsilon)=c_1\\varepsilon+c_2\\varepsilon^2+o(\\varepsilon^2)\n\\qquad(\\varepsilon\\to 0),\n$$\none has $c_2\\ne 0$.",
+      "id": "quadratic-conclusion",
+      "lean_fragment": "    ∀ c₁ c₂ : ℝ,\n      (fun ε => disorderedExclusionCurrent wp wm ε (π ε) - c₁ * ε - c₂ * ε ^ 2)\n        =o[𝓝 0] (fun ε => ε ^ 2) → c₂ ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-395b9bf9d1525c17da276f8720f34f045bc81fec",
+  "reading": {
+    "en": {
+      "contribution": "Register the interacting-ring conjecture with the full rate conditions, locally unique stationary family and little-o expansion so that the claimed nonvanishing is a precise proposition.",
+      "credit": "Issei Sakai and Takuma Akimoto posed the conjecture in arXiv:2512.03316v2, §III.D, p. 3, and gave numerical evidence. TrureTuring issue #17823 records the interacting interpretation, and the fixed theorem result supplies the later Lean refutation.",
+      "motivation": "The quadratic coefficient detects the leading even contribution to the stationary particle current near zero bias in a fixed disordered ring.",
+      "statement": "Consider an exclusion process with $N$ particles on a ring of $L$ sites, where $2\\le N\\le L-2$ and site indices are taken modulo $L$. Each site holds at most one particle. At bias $\\varepsilon$, a particle at $i$ jumps to $i+1$ at rate $p_i(\\varepsilon)=(1+\\varepsilon)w_{i,i+1}/2$ or to $i-1$ at rate $q_i(\\varepsilon)=(1-\\varepsilon)w_{i,i-1}/2$, provided the destination is vacant. Assume the positive base rates satisfy the equilibrium product condition and that both rate conditions (i) and (ii) below fail.\n\nWrite $W_\\varepsilon(S,T)$ for the total rate of allowed jumps taking occupied set $S$ to occupied set $T$. A stationary law $\\pi_\\varepsilon$ is a probability law supported on the $N$-particle configurations and satisfying\n$$\n\\sum_S \\pi_\\varepsilon(S)W_\\varepsilon(S,T)\n= \\pi_\\varepsilon(T)\\sum_S W_\\varepsilon(T,S)\n$$\nfor each $T$. For any $\\delta>0$ and any family $\\pi_\\varepsilon$ giving the unique stationary law for every $|\\varepsilon|<\\delta$, define the net stationary current across the bond from $0$ to $1$ by\n$$\nJ(\\varepsilon)=p_0(\\varepsilon)\\Pr_{\\pi_\\varepsilon}(0\\in S,\\ 1\\notin S)\n-q_1(\\varepsilon)\\Pr_{\\pi_\\varepsilon}(1\\in S,\\ 0\\notin S).\n$$\nThe conjecture asserts that for every $c_1,c_2\\in\\mathbb R$ with\n$$\nJ(\\varepsilon)=c_1\\varepsilon+c_2\\varepsilon^2+o(\\varepsilon^2)\n\\qquad(\\varepsilon\\to 0),\n$$\none has $c_2\\ne 0$.",
+      "title": "Sakai–Akimoto quadratic-response conjecture for interacting exclusion rings"
+    },
+    "zh": {
+      "contribution": "将相互作用排斥环的猜想写成一个确定命题，明确两项速率条件、局部唯一平稳分布和小量展开，并检验二次系数是否必定非零。",
+      "credit": "Issei Sakai 与 Takuma Akimoto 在 arXiv:2512.03316v2 第 3 页第 III.D 节提出猜想并报告数值证据。TrureTuring 第 17823 号议题登记相互作用范围，固定的 result 声明给出随后的 Lean 否证。",
+      "motivation": "偏置接近零时，二次系数刻画固定无序环的稳态粒子流在反转偏置下的首个偶次响应。",
+      "statement": "考虑一个由 $L$ 个格点组成的环，其上有 $N$ 个粒子，其中 $2\\le N\\le L-2$，格点下标按模 $L$ 计算。每个格点最多容纳一个粒子。在偏置 $\\varepsilon$ 下，若目标格点为空，位于 $i$ 的粒子以速率 $p_i(\\varepsilon)=(1+\\varepsilon)w_{i,i+1}/2$ 跳向 $i+1$，或以速率 $q_i(\\varepsilon)=(1-\\varepsilon)w_{i,i-1}/2$ 跳向 $i-1$。假设基准速率为正且满足平衡乘积条件，并且下列速率条件 (i) 和 (ii) 均不成立。\n\n记 $W_\\varepsilon(S,T)$ 为使占据格点集合从 $S$ 变为 $T$ 的允许跳跃的总速率。平稳分布 $\\pi_\\varepsilon$ 是支撑在恰有 $N$ 个粒子的构型上的概率分布，并对每个 $T$ 满足\n$$\n\\sum_S \\pi_\\varepsilon(S)W_\\varepsilon(S,T)\n= \\pi_\\varepsilon(T)\\sum_S W_\\varepsilon(T,S).\n$$\n任取 $\\delta>0$，以及对每个 $|\\varepsilon|<\\delta$ 都给出唯一平稳分布的分布族 $\\pi_\\varepsilon$。沿从 $0$ 到 $1$ 的键定义稳态净粒子流\n$$\nJ(\\varepsilon)=p_0(\\varepsilon)\\Pr_{\\pi_\\varepsilon}(0\\in S,\\ 1\\notin S)\n-q_1(\\varepsilon)\\Pr_{\\pi_\\varepsilon}(1\\in S,\\ 0\\notin S).\n$$\n猜想断言，若 $c_1,c_2\\in\\mathbb R$ 满足\n$$\nJ(\\varepsilon)=c_1\\varepsilon+c_2\\varepsilon^2+o(\\varepsilon^2)\n\\qquad(\\varepsilon\\to 0)\n$$\n则 $c_2\\ne 0$。",
+      "title": "Sakai–Akimoto 关于相互作用排斥环粒子流二次响应的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-044436-8267-disordered-exclusion-quadratic-response",
+  "review_scope": {
+    "boundary_cases": "The four-site, two-particle ring is included. The ratio is tested in the open physical interval with positive denominators. A smaller physical neighborhood suffices for the local assertion at zero.",
+    "correspondence": {
+      "conclusion": "Every real quadratic expansion of the specified stationary current with remainder little-o of ε² at zero has c₂ nonzero.",
+      "correspondence": "The README and the Lean target share the same configuration transitions, mass balance, signed bond current and universally quantified expansion. The frozen definitions and upstream claim agree up to names and whitespace.",
+      "definitions": "The periodic exclusion dynamics follow Eq. (1) and the biased master equation (B8). The bond ratio is Eq. (5), the inversion formula is the opening of Appendix C, and the signed stationary current is Eq. (C1).",
+      "hypotheses": "The frozen target takes positive base rates satisfying Eq. (A4), at least two particles and two holes, failure of both rate conditions, and a pointwise unique stationary law on a neighborhood of zero bias.",
+      "reviewer": "site-review-P6oRzGmor49MhZMJBTgsfHsdTfAAQSyX-hlMyNBC49k",
+      "scope": "The source sentence has no explicit interacting-range bound. The frozen statement adopts the issue #17823 range and the sitewise Appendix C wording. The physical bias interval suffices near zero, and the all-real inversion equalities are identities of the common affine bias factor.",
+      "source_statement": "Sakai and Akimoto, arXiv:2512.03316v2, §III.D, p. 3, final paragraph, conjecture that an ε² contribution appears whenever neither rate condition holds."
+    },
+    "dependencies": "The paper supplies the definitions and the conjectural implication. The frozen Lean target imports Mathlib for finite sums, cyclic indices and asymptotics. The pinned TrureTuring refutation is cited separately by the solution.",
+    "domains": "Natural site and particle counts with 2 ≤ N ≤ L − 2, cyclic sites Fin L, finite occupied sets, positive real base rates, real biases and real expansion coefficients.",
+    "nonvacuity": "The same fixed upstream claim has a registered four-site example with two particles, rates (2, 4, 3, 41) in both directions, both symmetries failing, locally unique stationarity on |ε| < 1/100 and an expansion with zero quadratic coefficient.",
+    "preparer": "site-publication-395b9bf9d1525c17da276f8720f34f045bc81fec",
+    "reviewer": "site-review-P6oRzGmor49MhZMJBTgsfHsdTfAAQSyX-hlMyNBC49k",
+    "source_sha256": "9404f801d737bb20a256b63f8fb1826d1be05017496200a3e447f1ac3000346b",
+    "target_digest": "0b61e1770bd3296969a4e218c73e1b231e320236d6bc4fbc874ca25061db1254"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Issei Sakai",
+      "Takuma Akimoto"
+    ],
+    "locator": "arXiv:2512.03316v2, §III.D, p. 3, final paragraph, the conjecture following conditions (i) and (ii).",
+    "path": "README.md",
+    "prior_credit": "Issei Sakai and Takuma Akimoto posed the conjecture in §III.D and reported numerical evidence. TrureTuring refuted the conjecture with at least two particles and two holes using a four-site, two-particle quenched-trap example with rates (2, 4, 3, 41) in both directions. The fixed Lean theorem verifies failure of both rate conditions and a locally unique stationary law whose quadratic current coefficient is zero.",
+    "revision": "395b9bf9d1525c17da276f8720f34f045bc81fec",
+    "sha256": "9404f801d737bb20a256b63f8fb1826d1be05017496200a3e447f1ac3000346b"
+  },
+  "source_digest": "9404f801d737bb20a256b63f8fb1826d1be05017496200a3e447f1ac3000346b",
+  "sources": {
+    "README.md": {
+      "sha256": "9404f801d737bb20a256b63f8fb1826d1be05017496200a3e447f1ac3000346b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Topology Asymptotics\n\nnoncomputable def disorderedExclusionRightRate {L : ℕ} (wp : Fin L → ℝ) (ε : ℝ) (i : Fin L) : ℝ :=\n  (1 + ε) / 2 * wp i\n\nnoncomputable def disorderedExclusionLeftRate {L : ℕ} (wm : Fin L → ℝ) (ε : ℝ) (i : Fin L) : ℝ :=\n  (1 - ε) / 2 * wm i\n\nnoncomputable def disorderedExclusionTransitionRate {L : ℕ} [NeZero L] (wp wm : Fin L → ℝ) (ε : ℝ)\n    (s t : Finset (Fin L)) : ℝ :=\n  ∑ i ∈ s,\n    ((if i + 1 ∉ s ∧ t = insert (i + 1) (s.erase i) then\n        disorderedExclusionRightRate wp ε i else 0) +\n     (if i - 1 ∉ s ∧ t = insert (i - 1) (s.erase i) then\n        disorderedExclusionLeftRate wm ε i else 0))\n\ndef disorderedExclusionIsStationary {L : ℕ} [NeZero L] (N : ℕ) (wp wm : Fin L → ℝ) (ε : ℝ)\n    (μ : Finset (Fin L) → ℝ) : Prop :=\n  (∀ s, s.card ≠ N → μ s = 0) ∧ (∀ s, 0 ≤ μ s) ∧ (∑ s, μ s) = 1 ∧\n    ∀ t, (∑ s, μ s * disorderedExclusionTransitionRate wp wm ε s t) =\n      μ t * ∑ s, disorderedExclusionTransitionRate wp wm ε t s\n\nnoncomputable def disorderedExclusionCurrent {L : ℕ} [NeZero L] (wp wm : Fin L → ℝ) (ε : ℝ)\n    (μ : Finset (Fin L) → ℝ) : ℝ :=\n  ∑ s, μ s * ((if 0 ∈ s ∧ 1 ∉ s then disorderedExclusionRightRate wp ε 0 else 0) -\n    (if 1 ∈ s ∧ 0 ∉ s then disorderedExclusionLeftRate wm ε 1 else 0))\n\ndef disorderedExclusionBondRatioUniform {L : ℕ} [NeZero L] (wp wm : Fin L → ℝ) : Prop :=\n  ∀ ε : ℝ, -1 < ε → ε < 1 → ∀ i j : Fin L,\n    disorderedExclusionRightRate wp ε i / disorderedExclusionLeftRate wm ε (i + 1) =\n      disorderedExclusionRightRate wp ε j / disorderedExclusionLeftRate wm ε (j + 1)\n\ndef disorderedExclusionInversionCorrespondence {L : ℕ} [NeZero L] (wp wm : Fin L → ℝ) : Prop :=\n  ∃ k : Fin L, ∀ i : Fin L,\n    (∀ ε : ℝ, disorderedExclusionRightRate wp ε (k + i) =\n      disorderedExclusionLeftRate wm (-ε) (k - i)) ∨\n    (∀ ε : ℝ, disorderedExclusionRightRate wp ε (k + i) =\n      disorderedExclusionLeftRate wm (-ε) (k - i + 1))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (L N : ℕ) [NeZero L], 2 ≤ N → N + 2 ≤ L →\n    ∀ wp wm : Fin L → ℝ, (∀ i, 0 < wp i ∧ 0 < wm i) →\n    (∏ i, wm i) = (∏ i, wp i) → ¬ disorderedExclusionBondRatioUniform wp wm →\n    ¬ disorderedExclusionInversionCorrespondence wp wm → ∀ δ : ℝ, 0 < δ →\n    ∀ π : ℝ → Finset (Fin L) → ℝ,\n    (∀ ε, |ε| < δ → disorderedExclusionIsStationary N wp wm ε (π ε) ∧\n      ∀ μ, disorderedExclusionIsStationary N wp wm ε μ → μ = π ε) →\n    ∀ c₁ c₂ : ℝ,\n      (fun ε => disorderedExclusionCurrent wp wm ε (π ε) - c₁ * ε - c₂ * ε ^ 2)\n        =o[𝓝 0] (fun ε => ε ^ 2) → c₂ ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "0b61e1770bd3296969a4e218c73e1b231e320236d6bc4fbc874ca25061db1254"
+  },
+  "target_id": "proposition"
+}
